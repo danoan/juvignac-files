@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Juvignac — Templates</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<nav>
+  <span class="logo">Juvignac<span>.</span></span>
+  <a href="/">Documents</a>
+  <a href="/tasks.html">Tasks</a>
+  <a href="/snaps.html">Snaps</a>
+  <a href="/templates.html">Templates</a>
+</nav>
+
+<div class="page">
+  <div class="page-header">
+    <h1>Analysis Templates</h1>
+    <button id="new-template-btn" class="btn btn-primary">+ New Template</button>
+  </div>
+
+  <div class="templates-layout">
+    <!-- Template list -->
+    <div class="template-list" id="template-list">
+      <div class="empty"><span class="spinner"></span></div>
+    </div>
+
+    <!-- Template detail -->
+    <div class="template-detail" id="template-detail">
+      <div class="empty">
+        <p>Select a template to view and edit it.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- New template modal -->
+<div id="modal-backdrop" class="modal-backdrop" style="display:none;">
+  <div class="modal">
+    <h3>New Template</h3>
+    <form id="new-template-form">
+      <div class="form-group">
+        <label for="new-template-name">Name *</label>
+        <input type="text" id="new-template-name" placeholder="e.g. Risk Flags" required>
+      </div>
+      <div class="form-group">
+        <label for="new-template-desc">Description</label>
+        <input type="text" id="new-template-desc" placeholder="Short description of what this analysis produces">
+      </div>
+      <div class="form-group">
+        <label style="display:flex;align-items:center;gap:8px;font-weight:normal;cursor:pointer;">
+          <input type="checkbox" id="new-template-tasks">
+          <span>Produces tasks (output will be parsed to create task board items)</span>
+        </label>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" id="modal-cancel">Cancel</button>
+        <button type="submit" class="btn btn-primary">Create Template</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div id="toast-container"></div>
+<script src="/js/api.js"></script>
+<script src="/js/templates.js"></script>
+</body>
+</html>

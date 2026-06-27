@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Juvignac — Documents</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<nav>
+  <span class="logo">Juvignac<span>.</span></span>
+  <a href="/">Documents</a>
+  <a href="/tasks.html">Tasks</a>
+  <a href="/snaps.html">Snaps</a>
+  <a href="/templates.html">Templates</a>
+</nav>
+
+<div class="page">
+  <!-- Auth banner -->
+  <div id="auth-banner" style="display:none;background:var(--amber-bg);border-bottom:1px solid var(--amber);padding:10px 24px;align-items:center;gap:12px;">
+    <span style="font-size:13px;color:#92400e;">⚠️ Not connected to Google Drive.</span>
+    <a href="/api/auth/login" class="btn btn-primary" style="font-size:12px;padding:4px 12px;">Connect Drive</a>
+  </div>
+
+  <div class="page-header">
+    <h1>Documents</h1>
+    <div class="sync-bar">
+      <span id="sync-label" class="sync-label">—</span>
+      <button id="sync-btn" class="btn btn-primary">Sync Drive</button>
+    </div>
+  </div>
+
+  <div class="library-layout">
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <div class="sidebar-title">Folders</div>
+      <ul id="folder-tree" class="folder-tree"></ul>
+    </div>
+
+    <!-- Document panel -->
+    <div class="doc-panel">
+      <div style="margin-bottom:14px;">
+        <input type="text" id="search-input" placeholder="Search documents…" style="max-width:320px;">
+      </div>
+      <div id="doc-panel-content">
+        <div class="empty">
+          <span class="empty-icon">📂</span>
+          <p>Loading…</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toast-container"></div>
+<script src="/js/api.js"></script>
+<script src="/js/library.js"></script>
+</body>
+</html>

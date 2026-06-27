@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Juvignac — Snaps</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<nav>
+  <span class="logo">Juvignac<span>.</span></span>
+  <a href="/">Documents</a>
+  <a href="/tasks.html">Tasks</a>
+  <a href="/snaps.html">Snaps</a>
+  <a href="/templates.html">Templates</a>
+</nav>
+
+<div class="page">
+  <div class="page-header">
+    <h1>Document Snaps</h1>
+    <button id="new-snap-btn" class="btn btn-primary">+ New Snap</button>
+  </div>
+
+  <div id="snaps-content" class="snaps-layout">
+    <div class="empty"><span class="spinner"></span></div>
+  </div>
+</div>
+
+<!-- New snap modal -->
+<div id="snap-modal-backdrop" class="modal-backdrop" style="display:none;">
+  <div class="modal" style="max-width:520px;">
+    <h3>New Snap</h3>
+    <form id="new-snap-form">
+      <div class="form-group">
+        <label for="snap-doc-select">Document *</label>
+        <select id="snap-doc-select" required></select>
+      </div>
+      <div class="form-group">
+        <label for="snap-instructions-input">Instructions *</label>
+        <textarea id="snap-instructions-input" rows="4" placeholder="What do you want to extract? e.g. What are the key dates mentioned?" required></textarea>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" id="snap-modal-cancel">Cancel</button>
+        <button type="submit" class="btn btn-primary">Create Snap</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Snap detail modal -->
+<div id="snap-detail-backdrop" class="modal-backdrop" style="display:none;">
+  <div class="modal snap-detail-modal">
+    <div class="snap-detail-header">
+      <div id="snap-detail-title-area"></div>
+      <button class="btn btn-ghost" id="snap-detail-close">✕</button>
+    </div>
+    <div class="snap-detail-body">
+      <div id="snap-detail-instructions" class="snap-instructions"></div>
+      <div id="snap-detail-content" class="snap-content"></div>
+      <div id="snap-detail-meta" class="snap-meta"></div>
+    </div>
+    <div class="snap-detail-footer">
+      <button class="btn btn-ghost" id="snap-detail-delete" style="color:var(--red);">Delete snap</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast-container"></div>
+<script src="/js/api.js"></script>
+<script src="/js/snaps.js"></script>
+</body>
+</html>

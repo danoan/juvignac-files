@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document — Juvignac</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<nav>
+  <span class="logo">Juvignac<span>.</span></span>
+  <a href="/">Documents</a>
+  <a href="/tasks.html">Tasks</a>
+  <a href="/snaps.html">Snaps</a>
+  <a href="/templates.html">Templates</a>
+</nav>
+
+<div class="page">
+  <div class="detail-layout">
+    <!-- Preview panel -->
+    <div class="preview-panel">
+      <div style="padding:12px 16px;border-bottom:1px solid var(--border);background:var(--surface);display:flex;align-items:center;justify-content:space-between;gap:12px;">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <a href="/" style="color:var(--text-muted);font-size:13px;">← Documents</a>
+          <span style="color:var(--border)">|</span>
+          <span id="doc-title" style="font-weight:500;font-size:13px;">Loading…</span>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button id="snap-it-btn" class="btn btn-outline" style="font-size:12px;padding:4px 10px;">Snap it</button>
+          <a id="doc-link" href="#" target="_blank" class="btn btn-outline" style="font-size:12px;padding:4px 10px;">Open in Drive ↗</a>
+        </div>
+      </div>
+      <iframe id="preview-frame" allowfullscreen title="Document preview"></iframe>
+    </div>
+
+    <!-- Analysis panel -->
+    <div class="analysis-panel">
+      <div class="analysis-panel-header">
+        <h2>Analyses</h2>
+        <div id="analysis-actions" class="analysis-actions">
+          <span class="spinner"></span>
+        </div>
+      </div>
+      <div id="analysis-list" class="analysis-list">
+        <div class="empty"><span class="spinner"></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toast-container"></div>
+
+<div id="analysis-modal-backdrop" class="modal-backdrop" style="display:none;">
+  <div class="modal analysis-modal">
+    <div class="analysis-modal-header">
+      <div>
+        <h3 id="analysis-modal-title"></h3>
+        <span id="analysis-modal-meta" style="font-size:12px;color:var(--text-muted)"></span>
+      </div>
+      <button class="btn btn-ghost" id="analysis-modal-close">✕</button>
+    </div>
+    <div id="analysis-modal-body" class="analysis-modal-body"></div>
+  </div>
+</div>
+
+<script src="/js/api.js"></script>
+<script src="/js/document.js"></script>
+</body>
+</html>

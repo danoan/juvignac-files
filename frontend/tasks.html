@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Juvignac — Tasks</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<nav>
+  <span class="logo">Juvignac<span>.</span></span>
+  <a href="/">Documents</a>
+  <a href="/tasks.html">Tasks</a>
+  <a href="/snaps.html">Snaps</a>
+  <a href="/templates.html">Templates</a>
+</nav>
+
+<div class="page">
+  <div class="page-header">
+    <h1>Task Board</h1>
+    <button id="new-task-btn" class="btn btn-primary">+ New Task</button>
+  </div>
+
+  <!-- Tag filter bar -->
+  <div id="tag-filter-bar" class="tag-filter-bar" style="display:none;">
+    <span style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:var(--text-muted);flex-shrink:0;">Filter</span>
+    <div id="tag-chips"></div>
+    <button id="clear-filter-btn" class="btn btn-ghost" style="font-size:12px;display:none;">Clear filters</button>
+  </div>
+
+  <!-- Bulk action bar (visible when tasks are selected) -->
+  <div id="bulk-bar" class="bulk-bar" style="display:none;">
+    <span id="bulk-count" class="bulk-count"></span>
+    <input type="text" id="bulk-tag-input" placeholder="Tag name (comma-separated)…" style="width:220px;">
+    <button id="bulk-apply-btn" class="btn btn-primary" style="font-size:12px;padding:5px 12px;">Apply tag</button>
+    <button id="bulk-clear-btn" class="btn btn-outline" style="font-size:12px;padding:5px 12px;">Clear selection</button>
+  </div>
+
+  <div class="board">
+    <div class="board-col">
+      <div class="board-col-header">
+        <div class="board-col-title">
+          <span>To Do</span>
+          <span id="count-todo" class="board-col-count">0</span>
+        </div>
+      </div>
+      <div class="task-cards" id="col-todo"></div>
+    </div>
+
+    <div class="board-col">
+      <div class="board-col-header">
+        <div class="board-col-title">
+          <span>In Progress</span>
+          <span id="count-in_progress" class="board-col-count">0</span>
+        </div>
+      </div>
+      <div class="task-cards" id="col-in_progress"></div>
+    </div>
+
+    <div class="board-col">
+      <div class="board-col-header">
+        <div class="board-col-title">
+          <span>Done</span>
+          <span id="count-done" class="board-col-count">0</span>
+        </div>
+      </div>
+      <div class="task-cards" id="col-done"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Task detail modal -->
+<div id="task-detail-backdrop" class="modal-backdrop" style="display:none;">
+  <div class="modal task-detail-modal">
+    <div class="task-detail-header">
+      <h3 id="td-title"></h3>
+      <button class="btn btn-ghost" id="task-detail-close">✕</button>
+    </div>
+    <div class="task-detail-body">
+      <div id="td-desc" class="td-section"></div>
+      <div id="td-tags" class="td-section"></div>
+      <div id="td-meta" class="td-section td-meta"></div>
+    </div>
+    <div id="td-nav" class="td-nav">
+      <button class="btn btn-ghost" id="td-prev" style="font-size:13px;">← Prev</button>
+      <span id="td-counter" style="font-size:12px;color:var(--text-muted);"></span>
+      <button class="btn btn-ghost" id="td-next" style="font-size:13px;">Next →</button>
+    </div>
+  </div>
+</div>
+
+<!-- New task modal -->
+<div id="modal-backdrop" class="modal-backdrop" style="display:none;">
+  <div class="modal">
+    <h3>New Task</h3>
+    <form id="new-task-form">
+      <div class="form-group">
+        <label for="task-title-input">Title *</label>
+        <input type="text" id="task-title-input" placeholder="What needs to be done?" required>
+      </div>
+      <div class="form-group">
+        <label for="task-desc-input">Description</label>
+        <textarea id="task-desc-input" rows="3" placeholder="Optional details…"></textarea>
+      </div>
+      <div class="form-group">
+        <label for="task-due-input">Due date</label>
+        <input type="date" id="task-due-input">
+      </div>
+      <div class="form-group">
+        <label>Tags</label>
+        <div class="tag-input-area" id="modal-tag-area">
+          <input type="text" id="modal-tag-input" placeholder="Type a tag and press Enter…">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" id="modal-cancel">Cancel</button>
+        <button type="submit" class="btn btn-primary">Create Task</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div id="toast-container"></div>
+<script src="/js/api.js"></script>
+<script src="/js/tasks.js"></script>
+</body>
+</html>
