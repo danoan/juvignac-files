@@ -194,20 +194,101 @@ function startPolling(analysisId) {
   }, 2000);
 }
 
-// ---- Analysis modal ----
+// ---- Analysis modal: JSON tree renderer ----
 
-function syntaxHighlightJson(obj) {
-  const str = JSON.stringify(obj, null, 2);
-  return str.replace(
-    /("(\\u[a-zA-Z0-9]{4}|\\[^u]|[^\\"])*"(\s*:)?|\b(true|false|null)\b|-?\d+(?:\.\d*)?(?:[eE][+\-]?\d+)?)/g,
-    (match) => {
-      let cls = "json-number";
-      if (/^"/.test(match))             cls = /:$/.test(match) ? "json-key" : "json-string";
-      else if (/true|false/.test(match)) cls = "json-bool";
-      else if (/null/.test(match))       cls = "json-null";
-      return `<span class="${cls}">${escHtml(match)}</span>`;
-    }
-  );
+const JSON_STRING_CLAMP = 240;
+
+function renderJsonTree(value) {
+  return `<div class="json-view">${renderJsonEntries(value)}</div>`;
+}
+
+function renderJsonEntries(value) {
+  if (Array.isArray(value)) {
+    if (value.length === 0) return `<div class="json-empty">Empty list</div>`;
+    return value.map((v, i) => renderJsonRow(String(i), v, true)).join("");
+  }
+  if (value !== null && typeof value === "object") {
+    const keys = Object.keys(value);
+    if (keys.length === 0) return `<div class="json-empty">Empty object</div>`;
+    return keys.map((k) => renderJsonRow(k, value[k], false)).join("");
+  }
+  return `<div class="json-row"><div class="json-row-head">${renderJsonValue(value)}</div></div>`;
+}
+
+function renderJsonRow(key, value, isArrayItem) {
+  const keyClass = isArrayItem ? "json-index" : "json-key";
+  const keyLabel = isArrayItem ? escHtml(key) : `"${escHtml(key)}"`;
+  const isContainer = value !== null && typeof value === "object";
+  const isLongString = typeof value === "string" &&
+    (value.length > JSON_STRING_CLAMP || value.includes("\n"));
+
+  if (isContainer) {
+    const count = Array.isArray(value) ? value.length : Object.keys(value).length;
+    const noun = Array.isArray(value) ? "item" : "key";
+    const summary = count === 0 ? "empty" : `${count} ${noun}${count === 1 ? "" : "s"}`;
+    return `
+      <div class="json-row">
+        <div class="json-row-head">
+          <button type="button" class="json-toggle" aria-expanded="true">▾</button>
+          <span class="${keyClass}">${keyLabel}</span><span class="json-colon">:</span>
+          <span class="json-summary">${summary}</span>
+        </div>
+        <div class="json-children">${renderJsonEntries(value)}</div>
+      </div>`;
+  }
+
+  if (isLongString) {
+    return `
+      <div class="json-row">
+        <div class="json-row-head">
+          <span class="${keyClass}">${keyLabel}</span><span class="json-colon">:</span>
+        </div>
+        <div class="json-children">${renderJsonStringBlock(value)}</div>
+      </div>`;
+  }
+
+  return `
+    <div class="json-row">
+      <div class="json-row-head">
+        <span class="${keyClass}">${keyLabel}</span><span class="json-colon">:</span>
+        ${renderJsonValue(value)}
+      </div>
+    </div>`;
+}
+
+function renderJsonValue(value) {
+  if (value === null) return `<span class="json-value json-null">null</span>`;
+  if (typeof value === "string") return `<span class="json-value json-string">"${escHtml(value)}"</span>`;
+  if (typeof value === "number") return `<span class="json-value json-number">${value}</span>`;
+  if (typeof value === "boolean") return `<span class="json-value json-bool">${value}</span>`;
+  return `<span class="json-value">${escHtml(String(value))}</span>`;
+}
+
+function renderJsonStringBlock(str) {
+  const escaped = escHtml(str).replace(/\n/g, "<br>");
+  return `
+    <div class="json-string-block">
+      <div class="json-string-text">"${escaped}"</div>
+      <button type="button" class="json-string-toggle">Show more</button>
+    </div>`;
+}
+
+function onJsonTreeClick(e) {
+  const toggleBtn = e.target.closest(".json-toggle");
+  if (toggleBtn) {
+    const row = toggleBtn.closest(".json-row");
+    const expanded = !row.classList.toggle("json-collapsed");
+    toggleBtn.setAttribute("aria-expanded", String(expanded));
+    toggleBtn.textContent = expanded ? "▾" : "▸";
+    return;
+  }
+
+  const stringToggle = e.target.closest(".json-string-toggle");
+  if (stringToggle) {
+    const block = stringToggle.closest(".json-string-block");
+    const expanded = block.classList.toggle("expanded");
+    stringToggle.textContent = expanded ? "Show less" : "Show more";
+  }
 }
 
 function openAnalysisModal(analysis) {
@@ -227,7 +308,7 @@ function openAnalysisModal(analysis) {
   } else {
     try {
       const data = JSON.parse(analysis.content);
-      body.innerHTML = `<div class="json-view">${syntaxHighlightJson(data)}</div>`;
+      body.innerHTML = renderJsonTree(data);
     } catch {
       body.innerHTML = `<p style="white-space:pre-wrap">${escHtml(analysis.content)}</p>`;
     }
@@ -251,4 +332,5 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("analysis-modal-backdrop").addEventListener("click", (e) => {
     if (e.target === e.currentTarget) closeAnalysisModal();
   });
+  document.getElementById("analysis-modal-body").addEventListener("click", onJsonTreeClick);
 });
