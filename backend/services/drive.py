@@ -1,5 +1,7 @@
+import logging
 import os
 from typing import Optional
+from google.auth.exceptions import RefreshError
 from google.auth.transport.requests import Request
 from google.oauth2.credentials import Credentials
 from google_auth_oauthlib.flow import Flow
@@ -11,6 +13,7 @@ from backend.config import settings
 
 SCOPES = ["https://www.googleapis.com/auth/drive.readonly"]
 TOKEN_PATH = "token.json"
+logger = logging.getLogger(__name__)
 
 _pending_flow: Optional[Flow] = None
 
@@ -30,12 +33,19 @@ def _client_config() -> dict:
 def get_credentials() -> Optional[Credentials]:
     if not os.path.exists(TOKEN_PATH):
         return None
-    creds = Credentials.from_authorized_user_file(TOKEN_PATH, SCOPES)
-    if creds.expired and creds.refresh_token:
-        creds.refresh(Request())
-        with open(TOKEN_PATH, "w") as f:
-            f.write(creds.to_json())
-    return creds if creds.valid else None
+    try:
+        creds = Credentials.from_authorized_user_file(TOKEN_PATH, SCOPES)
+        if not creds.valid:
+            if not creds.refresh_token:
+                raise RefreshError("token expired and has no refresh token")
+            creds.refresh(Request())
+            with open(TOKEN_PATH, "w") as f:
+                f.write(creds.to_json())
+    except (RefreshError, ValueError) as e:
+        logger.warning("Google token unusable, discarding token.json: %s", e)
+        os.remove(TOKEN_PATH)
+        return None
+    return creds
 
 
 def is_authenticated() -> bool:
