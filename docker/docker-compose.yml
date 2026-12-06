@@ -2,6 +2,7 @@ services:
   juvignac-files:
     build:
       context: git@github.com:danoan/juvignac-files.git
+    image: juvignac-files:latest
     container_name: juvignac-files
     volumes:
       - ${HOST_DATA_FOLDER}:/app/data
